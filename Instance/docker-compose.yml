@@ -1,6 +1,6 @@
 services:
   neo4j:
-    image: neo4j:5.26-community
+    image: neo4j:2026.04.0-enterprise
     container_name: neo4j-local-instance
     restart: unless-stopped
     ports:
@@ -10,6 +10,9 @@ services:
       NEO4J_AUTH: ${LOCAL_NEO4J_USERNAME:-neo4j}/${LOCAL_NEO4J_PASSWORD:-local-neo4j-password}
       NEO4J_PLUGINS: '["apoc"]'
       NEO4J_dbms_security_procedures_unrestricted: apoc.*
+      # Enterprise Edition requires explicit acceptance of the license terms:
+      # https://neo4j.com/terms/licensing/ (free for personal dev/evaluation use)
+      NEO4J_ACCEPT_LICENSE_AGREEMENT: "yes"
     volumes:
       - ./data:/data
       - ./logs:/logs
